@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguimiento de Mentoría IA · Diego & Ana María | ICONE ialabs</title>
+<style>
+:root{
+--navy:#050d1f;--cyan:#00d4ff;--purple:#7b2fff;--orange:#ff8c00;--green:#2fe3a0;
+--white:#fff;--muted:rgba(255,255,255,0.66);--card-bg:rgba(255,255,255,0.04);--card-border:rgba(0,212,255,0.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--white);font-family:'Inter',system-ui,-apple-system,sans-serif;line-height:1.55;min-height:100vh;overflow-x:hidden}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.7}
+main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;letter-spacing:-0.02em;line-height:1.12}
+h2{font-size:1.15rem;font-weight:800}
+.grad{background:linear-gradient(135deg,#00d4ff,#7b2fff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.eyebrow{font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--cyan);display:block;margin-bottom:8px}
+.sub{color:var(--muted);max-width:680px;margin-top:10px;font-size:0.98rem}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:0.74rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border:1px solid var(--card-border);border-radius:50px;padding:6px 14px;color:var(--cyan);background:rgba(0,212,255,0.06)}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.overall{margin:26px 0 8px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:18px;padding:22px 24px;backdrop-filter:blur(6px)}
+.overall .row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.overall .pct{font-size:2.2rem;font-weight:800}
+.progress{height:12px;background:rgba(255,255,255,0.08);border-radius:8px;overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#00d4ff,#7b2fff);transition:width .5s cubic-bezier(.16,1,.3,1)}
+.phase{margin-top:36px}
+.phase-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.phase-head h2 .grad{font-weight:800}
+.phase-tag{font-size:0.7rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;border-radius:50px;padding:5px 12px}
+.tag-conj{color:var(--cyan);background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.35)}
+.tag-ind{color:#c9a5ff;background:rgba(123,47,255,0.12);border:1px solid rgba(123,47,255,0.35)}
+.phase-note{font-size:0.86rem;color:var(--muted);margin:2px 0 16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ses{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:18px 20px;margin-bottom:16px;backdrop-filter:blur(6px);transition:border-color .25s}
+.ses.done{border-color:rgba(47,227,160,0.4)}
+.ses.today{border-color:rgba(255,140,0,0.55);box-shadow:0 0 40px rgba(255,140,0,0.12)}
+.ses-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.ses-title{font-size:1.02rem;font-weight:700}
+.ses-badge{font-size:0.64rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;border-radius:50px;padding:4px 10px;white-space:nowrap}
+.b-done{color:var(--green);background:rgba(47,227,160,0.12);border:1px solid rgba(47,227,160,0.4)}
+.b-today{color:var(--orange);background:rgba(255,140,0,0.12);border:1px solid rgba(255,140,0,0.45)}
+.b-next{color:var(--muted);background:rgba(255,255,255,0.05);border:1px solid var(--card-border)}
+.ses-mini{height:6px;background:rgba(255,255,255,0.08);border-radius:5px;overflow:hidden;margin:10px 0 14px}
+.ses-mini i{display:block;height:100%;width:0;border-radius:5px;background:var(--cyan);transition:width .4s}
+.item{display:flex;gap:11px;align-items:flex-start;padding:8px 0;cursor:pointer;user-select:none}
+.item+.item{border-top:1px solid rgba(255,255,255,0.05)}
+.box{flex-shrink:0;width:21px;height:21px;border-radius:6px;border:2px solid rgba(0,212,255,0.5);display:flex;align-items:center;justify-content:center;margin-top:1px;transition:background .18s,border-color .18s}
+.box svg{width:13px;height:13px;opacity:0;transform:scale(.6);transition:opacity .18s,transform .18s}
+.item.on .box{background:linear-gradient(135deg,#00d4ff,#7b2fff);border-color:transparent}
+.item.on .box svg{opacity:1;transform:scale(1)}
+.item .txt{font-size:0.92rem;color:var(--white);transition:color .18s}
+.item.on .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(0,212,255,0.5)}
+.ses-actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.mini-btn{font-size:0.76rem;font-weight:600;color:var(--cyan);border:1px solid var(--card-border);background:rgba(0,212,255,0.05);border-radius:50px;padding:6px 14px;cursor:pointer;transition:background .18s}
+.mini-btn:hover{background:rgba(0,212,255,0.14)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btn{font-size:0.82rem;font-weight:600;border-radius:50px;padding:9px 18px;cursor:pointer;border:1px solid var(--card-border);background:rgba(0,212,255,0.05);color:var(--cyan);transition:background .18s}
+.btn:hover{background:rgba(0,212,255,0.14)}
+.btn.danger{color:#ff8f8f;border-color:rgba(255,90,90,0.35);background:rgba(255,90,90,0.06)}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{font-size:0.86rem;font-weight:700;color:var(--muted);border:1px solid var(--card-border);border-radius:50px;padding:9px 20px;cursor:pointer;background:transparent;transition:.18s}
+.tab.active{color:var(--navy);background:linear-gradient(135deg,#00d4ff,#7b2fff);border-color:transparent}
+.track{display:none}.track.active{display:block}
+footer{position:relative;z-index:1;text-align:center;padding:30px 20px;color:var(--muted);font-size:0.82rem;border-top:1px solid rgba(255,255,255,0.07)}
+footer a{color:var(--cyan);text-decoration:none}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="particles" aria-hidden="true"></canvas>
+<main>
+<span class="eyebrow">Seguimiento de acompañamiento · ICONE ialabs</span>
+<h1>Checklist de la <span class="grad">Mentoría en IA</span></h1>
+<p class="sub">Programa de 3 meses · Diego Artunduaga & Ana María Hincapié. Marca cada tema a medida que lo vamos cubriendo; tus marcas quedan guardadas en este navegador.</p>
+<div class="topbar">
+<span class="pill">👥 Mes 1 · Sesiones conjuntas</span>
+<span class="pill">📍 Hoy: Sesión 4 (última conjunta)</span>
+<span class="pill">➡️ Luego: sesiones individuales</span>
+</div>
+
+<div class="overall">
+<div class="row"><h2>Avance general del programa</h2><span class="pct grad" id="pct">0%</span></div>
+<div class="progress"><i id="bar"></i></div>
+<p style="font-size:0.82rem;color:var(--muted);margin-top:10px" id="count">0 de 0 temas marcados</p>
+<div class="toolbar">
+<button class="btn" onclick="markAllMonth1()">✓ Marcar Mes 1 completo</button>
+<button class="btn danger" onclick="resetAll()">↺ Reiniciar todo</button>
+</div>
+</div>
+
+<!-- MES 1 CONJUNTO -->
+<section class="phase" id="mes1">
+<div class="phase-head"><h2><span class="grad">Mes 1 · Fundamentos y ecosistema</span></h2><span class="phase-tag tag-conj">Sesiones conjuntas · Diego + Ana María</span></div>
+<p class="phase-note">Las cuatro sesiones de este mes se cursan juntos. La Sesión 4 (hoy) es la última conjunta; desde la 5 el acompañamiento pasa a ser individual.</p>
+<div class="grid2" id="grid-m1"></div>
+</section>
+
+<!-- MES 2-3 INDIVIDUAL -->
+<section class="phase">
+<div class="phase-head"><h2><span class="grad">Meses 2 y 3 · Individual</span></h2><span class="phase-tag tag-ind">Sesiones uno a uno · a la medida</span></div>
+<p class="phase-note">A partir de la Sesión 5 cada uno avanza en su propia ruta. Cambia de pestaña para hacer seguimiento a cada persona.</p>
+<div class="tabs">
+<button class="tab active" data-track="diego" onclick="switchTrack('diego')">Ruta de Diego</button>
+<button class="tab" data-track="ana" onclick="switchTrack('ana')">Ruta de Ana María</button>
+</div>
+<div class="track active" id="track-diego"><div class="grid2" id="grid-diego"></div></div>
+<div class="track" id="track-ana"><div class="grid2" id="grid-ana"></div></div>
+</section>
+
+</main>
+<footer><a href="https://iconeialabs.com">ICONE ialabs</a> · Seguimiento de mentoría · Jorge Hugo Pérez</footer>
+
+<script>
+const DATA={
+m1:[
+{id:"m1s1",title:"Sesión 1 · El mapa de las IAs",state:"done",items:[
+"Qué es (y qué no es) la IA generativa","Panorama: Claude, ChatGPT, Gemini, Perplexity, Copilot, Grok","IAs creativas: Nano Banana, Canva AI, Veo 3","El rol de cada herramienta: pensar / investigar / crear / diseñar","Punto de partida: Claude y Copilot que ya usan","Casos de uso reales de cada herramienta"]},
+{id:"m1s2",title:"Sesión 2 · Orquestación del ecosistema + Copilot",state:"done",items:[
+"Cómo orquestar varias IAs en un mismo flujo","Copilot en Office: Word, Excel, PowerPoint, Outlook, Teams","De un uso básico a un uso pro de Copilot","Flujos diarios aplicados a su operación real"]},
+{id:"m1s3",title:"Sesión 3 · Tu centro de comando",state:"done",items:[
+"Anatomía de un buen prompt (prompting estratégico)","Proyectos en Claude","Espacios e instrucciones maestras en Perplexity","Contexto reutilizable / instrucciones maestras","Prompting para gestión comercial y de equipo"]},
+{id:"m1s4",title:"Sesión 4 · Ecosistema en marcha",state:"today",items:[
+"Rutina semanal de trabajo con IA","Informes y análisis apoyados en IA","Preparación de comités / business reviews","Checkpoint del Mes 1: qué domino ya","Transición al trabajo individual (Mes 2)"]}
+],
+diego:[
+{id:"dg5",title:"Sesión 5 · Artefacto 1: tablero comercial",state:"next",items:["Análisis de ventas Colombia, Perú y Ecuador con IA","Lectura ejecutiva del territorio en minutos"]},
+{id:"dg6",title:"Sesión 6 · Artefacto 2: asistentes a medida",state:"next",items:["Asistentes para comités","Seguimiento de equipo y reportes regionales"]},
+{id:"dg7",title:"Sesión 7 · Artefacto 3: inteligencia de mercado",state:"next",items:["Análisis de competencia con IA","Tendencias del sector salud y estética"]},
+{id:"dg8",title:"Sesión 8 · Validación LinkedIn y marca",state:"next",items:["Revisión del perfil renovado","Entrenamiento para mantenerlo en 90+"]},
+{id:"dg9",title:"Sesión 9 · IA en el sector salud",state:"next",items:["Herramientas y casos del sector","Diferenciación en tu industria"]},
+{id:"dg10",title:"Sesión 10 · Voz propia e influencia",state:"next",items:["Plan de contenido con IA","2 publicaciones semanales · visibilidad regional"]},
+{id:"dg11",title:"Sesión 11 · Skills de autonomía",state:"next",items:["Prompts maestros, plantillas y flujos propios","Resolución de problemas sin dependencia"]},
+{id:"dg12",title:"Sesión 12 · Cierre y plan 90 días",state:"next",items:["Re-test de ambos diagnósticos","Medición de resultados y hoja de ruta"]}
+],
+ana:[
+{id:"an5",title:"Sesión 5 · Artefacto 1: seguimiento de equipo",state:"next",items:["Tablero con IA que centraliza el avance del equipo","Visibilidad en tiempo real para acompañar con foco"]},
+{id:"an6",title:"Sesión 6 · Artefacto 2: business reviews y presentaciones",state:"next",items:["Business reviews en una fracción del tiempo","Presentaciones con Copilot (PowerPoint) y Claude"]},
+{id:"an7",title:"Sesión 7 · Artefacto 3: inteligencia de mercado",state:"next",items:["Análisis de competencia con IA","Tendencias del sector salud y estética premium"]},
+{id:"an8",title:"Sesión 8 · Validación LinkedIn y marca",state:"next",items:["Revisión del perfil renovado","Entrenamiento para mantenerlo en 90+"]},
+{id:"an9",title:"Sesión 9 · Cómo bajar la información al equipo",state:"next",items:["Estrategia convertida en mensajes y materiales claros","Rutinas que el equipo adopta con facilidad"]},
+{id:"an10",title:"Sesión 10 · Voz propia e influencia",state:"next",items:["Plan de contenido con IA","2 publicaciones semanales · tu historia de ascenso"]},
+{id:"an11",title:"Sesión 11 · Skills de autonomía",state:"next",items:["Prompts maestros, plantillas y flujos propios","Materiales para que el equipo también los use"]},
+{id:"an12",title:"Sesión 12 · Cierre y plan 90 días",state:"next",items:["Re-test de ambos diagnósticos","Medición de resultados y hoja de ruta"]}
+]
+};
+const CHK="✓";
+const store={get(k){try{return localStorage.getItem(k)==="1"}catch(e){return false}},set(k,v){try{localStorage.setItem(k,v?"1":"0")}catch(e){}}};
+function badge(state){if(state==="done")return '<span class="ses-badge b-done">Realizada</span>';if(state==="today")return '<span class="ses-badge b-today">Hoy</span>';return '<span class="ses-badge b-next">Próxima</span>';}
+function renderSes(s){
+let items=s.items.map((t,i)=>{const key=s.id+"_"+i;const on=store.get(key);return `<div class="item ${on?'on':''}" data-key="${key}" onclick="toggle(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">${t}</span></div>`}).join("");
+let cls=s.state==="done"?"done":(s.state==="today"?"today":"");
+return `<div class="ses ${cls}" data-ses="${s.id}"><div class="ses-head"><span class="ses-title">${s.title}</span>${badge(s.state)}</div><div class="ses-mini"><i data-mini="${s.id}"></i></div>${items}<div class="ses-actions"><button class="mini-btn" onclick="markSes('${s.id}',true)">Marcar toda</button><button class="mini-btn" onclick="markSes('${s.id}',false)">Limpiar</button></div></div>`;
+}
+function build(){
+document.getElementById("grid-m1").innerHTML=DATA.m1.map(renderSes).join("");
+document.getElementById("grid-diego").innerHTML=DATA.diego.map(renderSes).join("");
+document.getElementById("grid-ana").innerHTML=DATA.ana.map(renderSes).join("");
+refresh();
+}
+function allKeys(){let ks=[];["m1","diego","ana"].forEach(g=>DATA[g].forEach(s=>s.items.forEach((_,i)=>ks.push(s.id+"_"+i))));return ks;}
+function toggle(el){const k=el.dataset.key;const on=!el.classList.contains("on");el.classList.toggle("on",on);store.set(k,on);refresh();}
+function markSes(sid,val){document.querySelectorAll(`[data-ses="${sid}"] .item`).forEach(el=>{el.classList.toggle("on",val);store.set(el.dataset.key,val);});refresh();}
+function markAllMonth1(){DATA.m1.forEach(s=>markSes(s.id,true));}
+function resetAll(){if(!confirm("¿Borrar todas las marcas de seguimiento?"))return;allKeys().forEach(k=>store.set(k,false));build();}
+function refresh(){
+let total=allKeys().length,done=allKeys().filter(k=>store.get(k)).length;
+let pct=total?Math.round(done/total*100):0;
+document.getElementById("pct").textContent=pct+"%";
+document.getElementById("bar").style.width=pct+"%";
+document.getElementById("count").textContent=done+" de "+total+" temas marcados";
+["m1","diego","ana"].forEach(g=>DATA[g].forEach(s=>{
+let t=s.items.length,d=s.items.filter((_,i)=>store.get(s.id+"_"+i)).length;
+let mini=document.querySelector(`[data-mini="${s.id}"]`);
+if(mini)mini.style.width=(t?d/t*100:0)+"%";
+}));
+}
+function switchTrack(t){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.track===t));document.querySelectorAll(".track").forEach(x=>x.classList.remove("active"));document.getElementById("track-"+t).classList.add("active");}
+build();
+
+// partículas
+(function(){try{
+var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var c=document.getElementById('particles');var x=c.getContext('2d');
+var P=[],N=80,W,H,t=0;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight;}rs();addEventListener('resize',rs);
+for(var i=0;i<N;i++){P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.16,vy:(Math.random()-.5)*.16,r:1.1+Math.random()*1.5,ph:Math.random()*6.28});}
+function step(){t+=0.009;x.clearRect(0,0,W,H);
+for(var i=0;i<N;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20;}
+for(var i=0;i<N;i++){var p=P[i];for(var j=i+1;j<N;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;if(d<26000){var a=0.16*(1-d/26000);x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle=(i+j)%2?'rgba(0,212,255,'+a+')':'rgba(123,47,255,'+(a*1.25)+')';x.lineWidth=1;x.stroke();}}}
+for(var i=0;i<N;i++){var p=P[i];var pulse=0.5+0.25*Math.sin(t*1.2+p.ph);x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle='rgba(0,212,255,'+pulse+')';x.fill();}
+if(!rm)requestAnimationFrame(step);}
+step();
+}catch(e){}})();
+</script>
+</body>
+</html>
